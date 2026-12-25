@@ -1,0 +1,207 @@
+/* Gece mavisi yüzeyler, yansıyan turkuaz kenarlar ve derinlik. */
+:root{--ink:#f3f9ff;--glow:#62efd0;--muted:#b3cadc;--edge:#304b62}
+body{font-variant-numeric:tabular-nums}
+.stApp{background:radial-gradient(ellipse at 17% 30%,#0e3040,transparent 46%),radial-gradient(ellipse at 86% 34%,#11273f,transparent 55%),#071420}
+.stApp header{display:none}
+.st-key-shell{max-width:1520px;margin:auto}
+.st-key-shell .panorama{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+ min-height:clamp(126px,10.7vw,170px);padding:18px 3.1%;background:#10263a;border-radius:22px;
+ border:1px solid #385469;box-shadow:0 4px 0 #061322,0 12px 26px #020d1980
+}
+.panorama:before{content:"";position:absolute;inset:0;z-index:-2;background:url("app/static/panorama.webp") no-repeat right center;background-size:auto 100%;width:100%}
+.panorama:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 1px 1px #efffff48,inset 0 -12px 23px #02152955;background:linear-gradient(105deg,#18394a80,transparent 50%)}
+.st-key-shell .panorama h1{margin:0;padding:0;color:var(--ink);font-size:clamp(29px,2.7vw,43px);font-weight:760;letter-spacing:-1.1px;line-height:1.14;text-shadow:0 2px #7a9bad,0 5px 10px #020b1480}
+.st-key-shell .panorama p{color:#c4d9e9;max-width:59%;font-size:clamp(14px,1.1vw,17px);line-height:1.4;margin:10px 0 0;text-shadow:0 1px 4px #0b1e2e}
+:is(.st-key-model,.st-key-terrain,.st-key-manual,.st-key-sample,.st-key-local,.st-key-global,.st-key-out_neutral,.st-key-out_right,.st-key-out_wrong){
+ border:1px solid var(--edge);border-radius:20px;padding:18px 22px 20px;
+ background:linear-gradient(135deg,#1d384dd9,#112739ed 48%,#102338e8);
+ box-shadow:inset 0 1px #d4f6ff20,inset 0 -3px 6px #020e1a26,0 4px 0 #06111e,0 12px 28px #010a1680
+}
+.st-key-shell h2.heading,.st-key-shell h3{padding:0;margin:0;line-height:1.3;letter-spacing:-.28px;font-size:19px;color:var(--ink);font-weight:680}
+h2.heading{display:flex;align-items:center;gap:10px}
+.heading:before{display:block;content:"";flex-shrink:0;width:23px;height:23px;background:center/contain no-repeat;}
+.ic-mount:before{background-image:@mount@}
+.ic-layers:before{background-image:@layers@}
+.ic-target:before{background-image:@target@}
+.ic-data:before{background-image:@data@}
+.ic-bars:before{background-image:@bars@}
+.st-key-algo [role=radiogroup] label>div{display:flex;flex-direction:row-reverse;width:100%;justify-content:space-between;align-items:center}
+.st-key-algo [role=radiogroup] label>div>div:first-child{border:1px solid #7392a7;border-radius:50%}
+.st-key-only_five label p{text-wrap:balance}
+.st-key-shell :is(.st-key-local,.st-key-global){row-gap:13px}
+.st-key-shell .st-key-terrain:has(.st-key-d_Sin_Aspect){justify-content:space-evenly;background:linear-gradient(135deg,#1c384e,#112639)}
+.st-key-shell .st-key-terrain:has(.st-key-d_Sin_Aspect) label p{font-size:14px}
+.st-key-shell .st-key-terrain:has(.st-key-d_Sin_Aspect) .react-aria-TextField>div:has(input){min-height:48px}
+.st-key-shell:has(.st-key-d_Sin_Aspect) .st-key-model{background-size:100% 14%,cover,cover}
+
+.st-key-shell .st-key-terrain{row-gap:10px}
+.st-key-model{background:url("app/static/contours.webp") no-repeat center bottom/100% 26%,radial-gradient(ellipse at 70% 120%,#11666483,transparent 56%),linear-gradient(145deg,#193748,#0e2235 78%);padding:18px}
+.st-key-algo [role=radiogroup]{gap:11px;flex-direction:column;width:100%;align-items:stretch}
+.st-key-algo [role=radiogroup] label{
+ margin:0;display:flex;align-items:center;flex-direction:row-reverse;justify-content:space-between;width:100%;
+ min-height:52px;padding:8px 14px;border:1px solid #365268;border-radius:13px;background:linear-gradient(#213d52,#182f43);
+ box-shadow:0 3px 0 #081929,0 6px 9px #050e1940,inset 0 1px #efffff10;transition:border-color .12s
+}
+.st-key-algo [role=radiogroup] label p{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:600}
+.st-key-algo [role=radiogroup] label p:before{display:block;content:"";width:23px;height:23px;background:center/contain no-repeat;opacity:.77}
+.st-key-algo [role=radiogroup] >div:nth-of-type(1) label p:before{background-image:@forest@}
+.st-key-algo [role=radiogroup] >div:nth-of-type(2) label p:before{background-image:@nodes@}
+.st-key-algo [role=radiogroup] >div:nth-of-type(3) label p:before{background-image:@knn@}
+.st-key-algo [role=radiogroup] label:has(input:checked){border-color:#4edac2;background:linear-gradient(120deg,#166058,#124348);box-shadow:0 3px 0 #072627,0 4px 18px #20e1be17,inset 0 1px 1px #a2fcea40;color:#cbfff4}
+.st-key-algo [role=radiogroup] label:hover{border-color:#68dbc8}
+.st-key-algo [role=radiogroup] label:has(input:focus-visible){outline:2px solid white}
+.st-key-only_five{border-top:1px solid #3c586a;padding:16px 0 3px}
+.st-key-only_five label p{font-size:14px;line-height:1.4;color:#e5f2fa;font-weight:550}
+.st-key-terrain label p,.st-key-local label p{font-size:13px;font-weight:520;color:#d3e3f1;line-height:1.28}
+.st-key-terrain label{min-height:0}
+.st-key-shell :is(.react-aria-TextField,.react-aria-ComboBox)>div:has(>input){
+ border-radius:10px;background:#0a1a2a
+}
+.st-key-shell :is(.react-aria-TextField,.react-aria-ComboBox)>div:has(>input){
+ border:1px solid #385369;box-shadow:inset 0 4px 6px #0004,0 1px #b6eeff18
+}
+.st-key-shell :is(.react-aria-TextField,.react-aria-ComboBox)>div:has(>input):focus-within{border-color:var(--glow)}
+.st-key-shell input{font-weight:620;font-size:15px}
+.st-key-terrain details{border:1px solid #33516a;background:#162e42;border-radius:10px}
+.st-key-derived summary p{color:#abecdf;font-size:14px;font-weight:600}
+.st-key-derived summary{padding:6px 12px;min-height:34px}
+.derived-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;font-size:13px;color:var(--muted)}
+.derived-list b{display:block;color:var(--glow);font-size:17px}
+:is(.st-key-manual,.st-key-sample) h2.heading{font-size:17px;gap:9px}
+:is(.st-key-manual,.st-key-sample) .heading:before{height:21px;width:21px}
+.st-key-manual,.st-key-sample{padding:15px 20px 19px}
+.st-key-manual p,.st-key-sample p{font-size:14px}
+.st-key-manual,.st-key-sample{row-gap:11px}
+.st-key-sample :is(.st-key-seq,.st-key-filter_class){min-width:165px}
+.st-key-sample .st-key-test{min-width:178px}
+.st-key-sample :is(.st-key-prev,.st-key-next) button{min-height:42px;color:#c4eeee}
+.st-key-sample button *{pointer-events:none}
+.st-key-sample button:focus-visible,.st-key-predict button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.st-key-sample .st-key-pick button{font-weight:600}
+.st-key-sample .st-key-pick button p{white-space:nowrap}
+:is(.st-key-predict,.st-key-test,.st-key-explain,.st-key-open_global) button{
+ background:linear-gradient(180deg,#2c516c,#1d3b54);border:1px solid #51758f;color:#edffff;min-height:42px;
+ box-shadow:inset 0 1px #f0ffff36,0 4px #0a2032,0 6px 10px #0004;transition:border-color .12s
+}
+.st-key-predict button{
+ background:linear-gradient(180deg,#72f5cb 0%,#31d6b1 64%,#24c1a9);border-color:#77f5d7;color:#032724;
+ box-shadow:inset 0 1px #d9fffa99,0 4px #098575,0 7px 16px #00efbf1a
+}
+.st-key-test button{background:linear-gradient(#3469ae,#255393);border-color:#74abfd;box-shadow:inset 0 1px #c3e2ff50,0 4px #1b4789,0 7px 14px #061d3a70}
+:is(.st-key-predict,.st-key-test,.st-key-explain,.st-key-open_global) button p{font-weight:700;font-size:15px}
+:is(.st-key-predict,.st-key-test,.st-key-explain,.st-key-open_global) button:enabled:hover{border-color:#c3fff5;color:white}
+.st-key-predict button:enabled:hover{color:#032724}
+:is(.st-key-predict,.st-key-test,.st-key-open_global,.st-key-explain) button *{pointer-events:none}
+.st-key-shell .species .detail{display:block;margin-top:6px;font-size:14px;color:white;font-weight:650}
+.barrow:hover,.barrow:focus-visible{background:#ffffff14;border-radius:6px;outline:1px solid #ffffff50}
+.barrow{cursor:help}
+.st-key-shell .st-key-terrain label p{text-wrap:pretty}
+.st-key-local img,.st-key-global img{border:1px solid #436079;box-shadow:0 4px 14px #0004}
+.st-key-shell .resultgrid{scroll-margin-block:30px}
+.st-key-shell .heading{scroll-margin-top:1rem}
+:is(.st-key-predict,.st-key-test,.st-key-explain,.st-key-open_global) button:enabled:active{box-shadow:inset 0 5px 11px #00112185;}
+.st-key-explain button:disabled{opacity:.62}
+:is(.st-key-local,.st-key-global) img{border-radius:13px}
+:is(.st-key-local,.st-key-global) h3{font-size:18px;padding:.2rem 0}
+:is(.st-key-global,.st-key-local) p{font-size:14px;color:#c2d7e6}
+:is(.st-key-global,.st-key-local) button p{color:white}
+.st-key-out_neutral{--accent:#60e1d1;--tint:#107e79;--soft:#b4eae3}
+.st-key-out_right{--accent:#4bf894;--tint:#08733e;--soft:#bbffcf;background:linear-gradient(115deg,#104832,#083a2b);border-color:#27ce74}
+.st-key-out_wrong{--accent:#ff6778;--tint:#b6213c;--soft:#ffcad1;background:linear-gradient(115deg,#692136,#411623);border-color:#fb546b}
+.resultgrid{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:4%;align-items:center}
+.species-box{display:grid;gap:10px}
+.species,.verdict{padding:12px 18px;border-radius:13px;background:#05142255;box-shadow:inset 0 1px 1px #fff3,0 4px 8px #0003}
+.species.pred,.verdict{background:linear-gradient(150deg,var(--tint),#01152055),var(--tint);border:1px solid var(--accent)}
+.species strong,.species span{display:block}
+.species strong{font-size:clamp(20px,1.7vw,28px);font-weight:780;line-height:1.2}
+.species span,.species small,.barrow small{color:var(--soft);font-size:13px}
+.verdict{text-align:center;font-size:18px;font-weight:bold;box-shadow:0 4px 0 #040f18a6,inset 0 1px 2px #fff4}
+.plot{padding-right:58px}
+.plot h3{font-size:16px;margin:0 0 10px}
+.barrow{display:grid;grid-template-columns:37% 1fr;align-items:center;line-height:1.17;font-size:15px;font-weight:700;margin:6px 0}
+.barrow small{display:block;font-size:12px;font-weight:450}
+.chosen{color:var(--accent)}
+.track{height:13px;background:#06131e77;position:relative;border-radius:5px;box-shadow:inset 0 1px 3px #0006}
+.track i{background:#b1cfdfb0;border-radius:5px;display:block;height:100%}
+.chosen i{background:var(--accent);box-shadow:0 0 9px var(--accent)}
+.track b{position:absolute;top:50%;transform:translate(7px,-50%);font-size:13px}
+.axis{display:flex;justify-content:space-between;font-size:12px;margin-left:37%;border-top:1px solid #ffffff60;padding-top:3px}
+.st-key-global .shap-stats,.st-key-global .shap-counts{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px
+}
+.st-key-global .shap-stats>div,.st-key-global .shap-counts>div{
+ background:#0a1b2b99;padding:11px 15px;border:1px solid #365468;border-radius:12px;
+ color:#c7deed;font-size:14px;line-height:1.4
+}
+.st-key-global .shap-stats strong{display:block;color:var(--glow);font-size:23px}
+.st-key-global .shap-counts{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st-key-global .shap-counts>div{display:flex;justify-content:space-between;gap:6px}
+.st-key-global .shap-counts strong{color:var(--glow)}
+.st-key-global details{background:#11283a;border:1px solid #39546b;border-radius:11px}
+.st-key-global details summary p{color:#abecdf;font-weight:600}
+.st-key-scores button{background:#0d2537;border-color:#42677d}
+.st-key-scores button p{font-size:14px;color:#b6f2e9}
+@media(max-width:680px){
+ .st-key-global .shap-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .st-key-global .shap-stats>div{padding:9px 10px;font-size:13px}
+}
+.st-key-local table.impact{font-size:14px;width:100%;table-layout:fixed}
+.impact td,.impact th{padding:9px 6px;overflow-wrap:anywhere;border-bottom:1px solid #426070}
+.impact th:first-child{width:46%}
+.impact td:not(:first-child){text-align:right;color:var(--glow)}
+@media(max-width:1190px){
+ .st-key-model,.st-key-terrain,.st-key-sample,.st-key-manual{padding:14px}
+ .st-key-algo [role=radiogroup] label{padding:6px 8px}
+ .st-key-algo [role=radiogroup] label p{gap:6px;font-size:14px}
+ .st-key-shell .panorama p{max-width:52%;text-wrap:balance}
+ .st-key-shell .panorama:before{background-size:78% 100%}
+ .st-key-test button p{font-size:14px}
+}
+@media(max-width:1080px){
+ .st-key-algo [role=radiogroup] label p:before{display:none}
+ .st-key-model .st-key-algo [role=radiogroup] label p{font-size:13px}
+ .st-key-shell h2.heading{font-size:16px}
+ .resultgrid{grid-template-columns:1fr}
+ .st-key-shell .panorama:before{background-size:75% 100%}
+ .st-key-shell .panorama h1{max-width:58%}
+ .st-key-model{padding:11px}
+ .st-key-only_five label p{font-size:13px}
+
+ .st-key-model .heading{gap:5px}
+}
+@media(max-width:680px){
+ .st-key-shell .panorama{padding:20px;min-height:180px;justify-content:flex-start}
+ .st-key-shell .panorama:before{background-position:right bottom;background-size:100% 66%}
+ .st-key-shell .panorama:after{background:linear-gradient(#10263a 35%,#10263a77 63%,transparent)}
+ .st-key-shell .panorama h1{font-size:clamp(18px,6.1vw,24px);max-width:100%}
+ .st-key-shell .panorama p{max-width:85%;font-size:13px}
+ .st-key-model,.st-key-shell:has(.st-key-d_Sin_Aspect) .st-key-model{background-size:0,cover,cover;padding:15px}
+ .st-key-shell .st-key-terrain:has(.st-key-d_Sin_Aspect) .react-aria-TextField>div:has(input){min-height:38px}
+ .st-key-shell :is(.st-key-out_right,.st-key-out_wrong,.st-key-out_neutral){padding:15px}
+ .st-key-shell .barrow{grid-template-columns:44% 1fr}
+ .st-key-shell .track b{font-size:12px}
+ .st-key-shell .axis{margin-left:44%;font-size:10px}
+ .st-key-shell .resultgrid{gap:20px}
+ .st-key-algo [role=radiogroup]{flex-direction:row;gap:4px}
+ .st-key-algo [role=radiogroup]>div{flex-grow:1}
+ .st-key-algo [role=radiogroup] label{width:auto;flex-grow:1;min-height:42px}
+ .st-key-algo [role=radiogroup] label p{font-size:12px}
+ .st-key-only_five{padding:10px 0 0}
+ .st-key-shell .barrow{font-size:13px}
+ .st-key-shell .barrow small{font-size:11px}
+ .plot{padding-right:44px}
+ .st-key-local table.impact{font-size:12px}
+}
+@media(max-width:680px){
+ .st-key-terrain .stHorizontalBlock:has(.st-key-f_Elevation) .stColumn,.st-key-terrain .stHorizontalBlock:has(.st-key-f_Hillshade_Noon) .stColumn{flex:1 1 29%;min-width:0}
+ .st-key-terrain .stHorizontalBlock:has(.st-key-f_Vertical_Distance_To_Hydrology) .stColumn{flex:1 1 45%;min-width:0}
+ .st-key-terrain .stHorizontalBlock:has(.st-key-f_Elevation),.st-key-terrain .stHorizontalBlock:has(.st-key-f_Hillshade_Noon){gap:6px}
+ .st-key-terrain .stNumberInput input{padding-inline:5px}
+}
+@media(max-width:430px){
+ .st-key-terrain .stHorizontalBlock:has(.st-key-f_Elevation) .stColumn,.st-key-terrain .stHorizontalBlock:has(.st-key-f_Hillshade_Noon) .stColumn{flex:1 1 100%}
+ .st-key-sample .st-key-pick button{padding-inline:7px}
+ .st-key-sample .st-key-pick button p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.st-key-shell *{transition:none!important}}
